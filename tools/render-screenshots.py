@@ -131,7 +131,7 @@ def footer(d, items):
 def counts(d, x=700, y=470):
     rr(d,[x,y,x+320,y+76],14,fill=INK,outline=GOLD,width=4)
     text(d,(x+160,y+6),"288 CROSSINGS",29,fill=GOLD,anchor="ma")
-    text(d,(x+160,y+42),"1,152 WATCHERS · 864 MEDALS",17,fill=(255,255,255),anchor="ma")
+    text(d,(x+160,y+42),"1,152 WATCHERS · 864 MEDALS · 20 COVERS",15,fill=(255,255,255),anchor="ma")
 
 def foglabel(d,x,y): sign(d,x,y,"FOG = HIDE · SAFE",26,fill=(8,110,80),anchor="ma")
 FOOT=[("1","DECOY LANTERN -$35",TEAL),("2","FREEZE IN FOG",GREEN),
@@ -143,7 +143,8 @@ def shot1():
     d.polygon([(60,560),(430,210),(700,210),(980,560)],fill=(222,178,116),outline=(120,80,40))
     for i in range(9):
         t=i/8; d.line([(60+370*t,560-350*t),(980-280*t,560-350*t)],fill=(150,104,58),width=3)
-    for x,y in [(150,470),(215,470),(820,300)]: crate(d,x,y,66)
+    for x,y in [(150,470),(215,470),(820,300),(880,360)]: crate(d,x,y,66)
+    reeds(d,60,300,6,21); reeds(d,920,250,6,22)
     barrel(d,905,430); barrel(d,855,462)
     # route dots learnable patrol
     for i in range(11):
@@ -159,6 +160,7 @@ def shot1():
     foglabel(d,520,512)
     sign(d,520,352,"YOU · UNSEEN",26,fill=(8,110,80),anchor="ma")
     sign(d,838,168,"NEAR MISS 76% → 41%",27,fill=RED,anchor="ma")
+    sign(d,470,178,"NEXT: FREEZE → DECOY → EXIT",24,fill=TEAL,anchor="ma")
     header(d,"THE GLASS FERRY","BANK $260 · CARRY $520 = LOSE ALL")
     meters(d,41,41); counts(d,686,462)
     footer(d,FOOT); return img
@@ -179,6 +181,7 @@ def shot2():
     sign(d,660,214,"LINE BROKEN · YOU COOL",26,fill=(8,110,80),anchor="ma")
     buoy(d,150,500,ring=True)
     sign(d,205,408,"BELL BUOY RINGS -$45",24,fill=RED,anchor="ma")
+    sign(d,300,196,"RAIN COOLS YOU · SHE WATCHES WEST",23,fill=TEAL,anchor="ma")
     header(d,"7/12 · THE LOCK","SEEN 82% → 12% IN FOG")
     meters(d,12,58); counts(d,686,462)
     # move counts clear of buoy sign: redrawn at left bottom is fine
@@ -194,6 +197,8 @@ def shot3():
         d.ellipse([x-16,y-7,x+16,y+7],fill=(255,255,255,190),outline=TEAL)
     actor(d,640,300,(120,200,255),0.95,ghost=True)
     sign(d,660,385,"SEARCHES WRONG REEDS",23,anchor="ma")
+    d.ellipse([830-150,250-150,830+150,250+150],outline=(150,64,220),width=4)
+    sign(d,830,86,"HER HEARING RING 168px",23,fill=PURPLE,anchor="ma")
     cone(d,830,250,2.8,300); actor(d,830,250,PURPLE,1.1,name="MARA · WATCHER")
     fog(d,420,430,320)
     actor(d,420,400,GREEN,1.25,lantern=False)
